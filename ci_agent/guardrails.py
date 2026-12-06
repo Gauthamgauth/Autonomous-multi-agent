@@ -11,9 +11,9 @@ DOMAIN_TOKEN = r"[A-Za-z0-9][\w\.\-/]*"
 
 SOURCE_LABEL_RE = re.compile(rf"Source:\s*({DOMAIN_TOKEN})\s*\((?:PRIMARY|SECONDARY)\)")
 VERIFIED_TAG_RE = re.compile(rf"\[VERIFIED:\s*({DOMAIN_TOKEN})[^\]]*\]")
-SOURCE_ANY_RE = re.compile(rf"({DOMAIN_TOKEN})\s*\((PRIMARY|SECONDARY)\)")   # "Source: x (..)" or "per x (..)"
+SOURCE_ANY_RE = re.compile(rf"({DOMAIN_TOKEN})\s*\((PRIMARY|SECONDARY)\)")   
 NO_SOURCE_TAG_RE = re.compile(r"\[UNCERTAIN:\s*no source cited\]", re.IGNORECASE)
-REF_RE = re.compile(r"\[REF:\s*((?:\d+|NONE)(?:\s*,\s*(?:\d+|NONE))*)\s*\]", re.IGNORECASE)  # [REF:1] or [REF:1,2]
+REF_RE = re.compile(r"\[REF:\s*((?:\d+|NONE)(?:\s*,\s*(?:\d+|NONE))*)\s*\]", re.IGNORECASE)  
 TAG_RE = re.compile(r"\[(VERIFIED|LIKELY|UNCERTAIN)\b")
 LOOSE_TAG_RE = re.compile(r"\[\s*(verified|likely|uncertain)\s*:\s*", re.IGNORECASE)
 TAG_DOMAIN_RE = re.compile(r"[^\s,;\[\]()]+\.[^\s,;\[\]()]+")   # anything with a dot: notion.com, notіon.com, a.io/x
@@ -71,7 +71,7 @@ def fix_invalid_verified_tags(text: str, official_domains: list[str]) -> str:
             return match.group(0)
         return f"[LIKELY: {claim}, unconfirmed by official source]"
 
-    return re.sub(r"\[VERIFIED:[^\]]*\]", repl, normalize_tags(text))   # any VERIFIED tag, even "[VERIFIED: ]"
+    return re.sub(r"\[VERIFIED:[^\]]*\]", repl, normalize_tags(text))   # any VERIFIED tag, even ["VERIFIED"]
 
 
 def _source_labels(finding: str) -> list[tuple[str, str]]:
