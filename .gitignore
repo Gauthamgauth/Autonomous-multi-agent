@@ -1,5 +1,29 @@
+# Secrets
 .env
+.streamlit/secrets.toml
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments
 .venv/
 venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Eval outputs (keep the folder, not every run)
+evals/results/*.json
+!evals/results/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

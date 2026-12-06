@@ -1,8 +1,21 @@
-langgraph 
-langchain
-langsmith 
-langchain-tavily
-langchain-openai
-python-dotenv 
-fastapi 
-uvicorn
+# Core agent
+langgraph>=1.2,<2
+langchain-core>=1.7,<2
+langchain-openai>=1.7,<2
+langchain-tavily>=0.2.18,<0.3
+langsmith>=0.14,<1
+pydantic>=2.10,<3
+python-dotenv>=1.0
+
+# API + demo
+fastapi>=0.115
+uvicorn>=0.30
+streamlit>=1.57
+pandas>=2.2
+altair>=5
+
+# Reranker (optional - set USE_RERANKER=false to skip; ~90 MB model download on first use)
+sentence-transformers>=3
+
+# Tests
+pytest>=8

@@ -1,0 +1,25 @@
+{"id": "per_seat_monthly_basic", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 12, "price_annual_billing": 10}, "seats": 5, "billing": "monthly", "expected_monthly": 60.0}
+{"id": "per_seat_annual_basic", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 12, "price_annual_billing": 10}, "seats": 5, "billing": "annual", "expected_monthly": 50.0}
+{"id": "per_seat_one_seat", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 8}, "seats": 1, "billing": "monthly", "expected_monthly": 8.0}
+{"id": "per_seat_decimal_price", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 8.75}, "seats": 4, "billing": "annual", "expected_monthly": 35.0}
+{"id": "per_seat_rounding", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 7.333}, "seats": 3, "billing": "monthly", "expected_monthly": 22.0}
+{"id": "per_seat_large_team", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 15}, "seats": 250, "billing": "annual", "expected_monthly": 3750.0}
+{"id": "min_seats_applied", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 9, "min_seats": 3}, "seats": 1, "billing": "annual", "expected_monthly": 27.0}
+{"id": "min_seats_not_needed", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 9, "min_seats": 3}, "seats": 5, "billing": "annual", "expected_monthly": 45.0}
+{"id": "min_seats_equal", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 9, "min_seats": 5}, "seats": 5, "billing": "annual", "expected_monthly": 45.0}
+{"id": "max_seats_exceeded", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 5, "max_seats": 10}, "seats": 11, "billing": "monthly", "expected_monthly": null}
+{"id": "max_seats_exact", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 5, "max_seats": 10}, "seats": 10, "billing": "monthly", "expected_monthly": 50.0}
+{"id": "annual_falls_back_to_monthly", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 12}, "seats": 2, "billing": "annual", "expected_monthly": 24.0}
+{"id": "monthly_falls_back_to_annual", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 10}, "seats": 2, "billing": "monthly", "expected_monthly": 20.0}
+{"id": "no_price_at_all", "plan": {"plan_name": "Plan", "pricing_model": "per_seat"}, "seats": 2, "billing": "monthly", "expected_monthly": null}
+{"id": "negative_price_rejected", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": -5}, "seats": 2, "billing": "monthly", "expected_monthly": null}
+{"id": "flat_plan", "plan": {"plan_name": "Plan", "pricing_model": "flat", "price_monthly_billing": 49}, "seats": 10, "billing": "monthly", "expected_monthly": 49.0}
+{"id": "flat_plan_annual", "plan": {"plan_name": "Plan", "pricing_model": "flat", "price_monthly_billing": 59, "price_annual_billing": 49}, "seats": 3, "billing": "annual", "expected_monthly": 49.0}
+{"id": "flat_plan_over_cap", "plan": {"plan_name": "Plan", "pricing_model": "flat", "price_monthly_billing": 49, "max_seats": 5}, "seats": 6, "billing": "monthly", "expected_monthly": null}
+{"id": "free_plan", "plan": {"plan_name": "Plan", "pricing_model": "free"}, "seats": 10, "billing": "monthly", "expected_monthly": 0.0}
+{"id": "free_plan_over_cap", "plan": {"plan_name": "Plan", "pricing_model": "free", "max_seats": 2}, "seats": 3, "billing": "monthly", "expected_monthly": null}
+{"id": "free_plan_annual", "plan": {"plan_name": "Plan", "pricing_model": "free", "max_seats": 10}, "seats": 10, "billing": "annual", "expected_monthly": 0.0}
+{"id": "custom_plan", "plan": {"plan_name": "Plan", "pricing_model": "custom"}, "seats": 5, "billing": "annual", "expected_monthly": null}
+{"id": "custom_plan_with_price_still_none", "plan": {"plan_name": "Plan", "pricing_model": "custom", "price_monthly_billing": 100}, "seats": 5, "billing": "monthly", "expected_monthly": null}
+{"id": "zero_price_per_seat", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_monthly_billing": 0}, "seats": 5, "billing": "monthly", "expected_monthly": 0.0}
+{"id": "min_and_max_seats", "plan": {"plan_name": "Plan", "pricing_model": "per_seat", "price_annual_billing": 12, "min_seats": 3, "max_seats": 50}, "seats": 2, "billing": "annual", "expected_monthly": 36.0}
