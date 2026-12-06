@@ -128,6 +128,7 @@ The last two guardrails were designed from failures in this eval, so the final s
 
 - **JavaScript pricing pages** (e.g. Zoom) can't be read by Tavily Extract, so those plans fall back to third-party sources and are tagged LIKELY. A headless browser (Playwright) is the next step.
 - **List prices only**: taxes, regional pricing, discounts, add-ons and per-transaction fees are not modelled.
+- **Products inside a large company's domain** (Microsoft Teams on microsoft.com): the pricing agent can pick up another product's pricing page (e.g. Microsoft Defender or Teams Phone), so the cost table may compare the wrong product. Price checks confirm a price is on the page, not which product it belongs to.
 - **Official pages can rank below third-party pages**, and products inside a large domain (Google Meet, Confluence) get fewer VERIFIED claims.
 - **Guardrails protect trust labels, not content**: a misleading third-party page can still add a wrong claim, but it is tagged LIKELY, never VERIFIED.
 - **LLM variance**: sub-questions and the recommendation's wording vary between runs.
