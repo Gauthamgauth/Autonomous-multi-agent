@@ -55,7 +55,7 @@ There are three layers, each run separately:
 
 | Layer | What | Cases | Cost |
 |---|---|---|---|
-| Unit tests (`pytest`) | Domains, guardrails, cost calculator, tracker, nodes with fake LLM/search, the scorer itself | **143** | free, ~2s |
+| Unit tests (`pytest`) | Domains, guardrails, cost calculator, tracker, nodes with fake LLM/search, the scorer itself, adversarial guardrail attacks | **208** | free, ~2s |
 | Verifier eval | The **real** verifier on ground-truth findings across 24 companies and 12 industries: contradictions, mislabeled sources, lookalike domains, prompt injection, monthly vs annual, multi-claim findings | **108** | ~$0.03 per repeat |
 | End-to-end eval | Full pipeline on 15 real goals. Measures domain resolution, VERIFIED ratio, pricing coverage, invalid VERIFIED tags (must be 0), cost and latency | **15** | ~$0.01 + ~15 Tavily credits per goal |
 
@@ -70,17 +70,28 @@ Verifier cases are generated from rule templates in `evals/build_verifier_cases.
 
 ### Results
 
-> Fill these in from your own runs. The scripts print every number.
+**Verifier eval** (108 cases, gpt-4o-mini)
+
+| Version | Pass rate |
+|---|---|
+| Prompt only (no code guardrails) | 79.6% (86/108) |
+| With guardrails, first run | 93.5% (101/108) |
+| After fixing the 7 failures (2 new guardrails) | 99.7% – 100% (two runs × 3 repeats, 648 calls) |
+
+The last two guardrails were designed from failures in this eval, so the final score is not fully independent. `tests/test_guardrails_hard.py` (attack cases written before those fixes) is the independent check.
+
+**End-to-end eval** (15 pricing goals)
 
 | Metric | Value |
 |---|---|
-| Verifier pass rate (with guardrails, 3 repeats) | _TBD_ |
-| Verifier pass rate (prompt only) | _TBD_ |
-| E2E: claims VERIFIED on official sites | _TBD_ |
-| E2E: pricing plans from official pages | _TBD_ |
-| E2E: invalid VERIFIED tags | _TBD (target 0)_ |
-| Avg cost per run (LLM / Tavily credits) | _TBD_ |
-| Avg latency | _TBD_ |
+| Goals passed | 14/15 (E11: agent chose freshdesk.com, the eval expected freshworks.com) |
+| Invalid VERIFIED tags | **0** |
+| Claims VERIFIED on official sites | 37% |
+| Pricing plans from official pages | 76% |
+| Avg cost per run | $0.0055 LLM + 13.6 Tavily credits |
+| Avg latency | 37 s |
+
+**Unit tests:** 208 passed.
 
 ## Project layout
 
@@ -106,7 +117,9 @@ Verifier cases are generated from rule templates in `evals/build_verifier_cases.
 
 ## Limitations
 
-- List prices only: taxes, regional pricing, discounts and usage-based add-ons are not modelled.
-- Free plans are excluded from the "cheaper option" verdict (comparing two $0 tiers says nothing about cost efficiency). They are still listed.
-- `base_domain` covers common two-part suffixes, not the full Public Suffix List.
-- Official-site resolution relies on search results. When no matching domain is found, the company has no official domain for that run, so its claims can only reach LIKELY. This is deliberate: a wrong "official" site would be worse.
+- **JavaScript pricing pages** (e.g. Zoom) can't be read by Tavily Extract, so those plans fall back to third-party sources and are tagged LIKELY. A headless browser (Playwright) is the next step.
+- **List prices only**: taxes, regional pricing, discounts, add-ons and per-transaction fees are not modelled.
+- **Official pages can rank below third-party pages**, and products inside a large domain (Google Meet, Confluence) get fewer VERIFIED claims.
+- **Guardrails protect trust labels, not content**: a misleading third-party page can still add a wrong claim, but it is tagged LIKELY, never VERIFIED.
+- **LLM variance**: sub-questions and the recommendation's wording vary between runs.
+- Official-site resolution is deliberately strict: if no matching domain is found, that company's claims can only reach LIKELY. A wrong "official" site would be worse.
