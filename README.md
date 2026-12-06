@@ -130,6 +130,7 @@ The last two guardrails were designed from failures in this eval, so the final s
 - **List prices only**: taxes, regional pricing, discounts, add-ons and per-transaction fees are not modelled.
 - **Products inside a large company's domain** (Microsoft Teams on microsoft.com): the pricing agent can pick up another product's pricing page (e.g. Microsoft Defender or Teams Phone), so the cost table may compare the wrong product. Price checks confirm a price is on the page, not which product it belongs to.
 - **Official pages can rank below third-party pages**, and products inside a large domain (Google Meet, Confluence) get fewer VERIFIED claims.
+- **Companies whose domain also hosts user content** (GitHub, Amazon) are never treated as official, so their products (e.g. GitHub Copilot) only get LIKELY claims. Trusting the whole domain would mark any user's repo or listing as VERIFIED.
 - **Guardrails protect trust labels, not content**: a misleading third-party page can still add a wrong claim, but it is tagged LIKELY, never VERIFIED.
 - **LLM variance**: sub-questions and the recommendation's wording vary between runs.
 - Official-site resolution is deliberately strict: if no matching domain is found, that company's claims can only reach LIKELY. A wrong "official" site would be worse.
