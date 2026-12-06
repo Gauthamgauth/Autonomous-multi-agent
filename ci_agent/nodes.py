@@ -95,14 +95,14 @@ def confirm_domain(name: str, domain: str, tracker: RunTracker) -> bool:
 
 
 def resolve_one(name: str, guess: str | None, tracker: RunTracker) -> dict:
-    # 1. LLM proposes, code confirms. Open-web searches like "Slack official website"
-    #    often don't return slack.com at all, so the guess is tried first.
+    # LLM proposes, codeconfirms. Open-web searches like Slack official website
+    # often dont return slack.com at all, so the guess is tried first
     if guess:
         g = base_domain(get_domain(guess) if "/" in guess or "://" in guess else guess.lower())
         if confirm_domain(name, g, tracker):
             log.info("[RESOLVER] %s -> %s (confirmed guess)", name, g)
             return {"name": name, "domain": g}
-    # 2. Fallback: open-web search, then strict brand matching in code.
+    # Fallback open-web search, then strict brand matching in code
     results = web_search(f"{name} homepage", tracker, max_results=6)
     urls = [r["url"] for r in results]
     domain = pick_official_domain(name, urls, None)
@@ -123,7 +123,7 @@ def resolver_node(state: AgentState, config: RunnableConfig) -> dict:
     parsed = call_structured(prompt, CompanyList, tracker)
     guesses = parsed.companies if parsed else []
     if given:
-        # Keep the user's names and order; only take domain guesses from the LLM.
+        # Keep the users names and order only take domain guesses from the LLM
         by_name = {company_slug(g.name): g.likely_domain for g in guesses}
         guesses = [CompanyGuess(name=c, likely_domain=by_name.get(company_slug(c))) for c in given]
 
@@ -133,6 +133,8 @@ def resolver_node(state: AgentState, config: RunnableConfig) -> dict:
 
     official = [c["domain"] for c in companies if c["domain"]]
     return {"companies": companies, "official_domains": official}
+
+
 
 
 
@@ -163,6 +165,8 @@ def planner_node(state: AgentState, config: RunnableConfig) -> dict:
     return {"sub_questions": questions}
 
 
+
+
                                 # researcher
 
 
@@ -186,7 +190,7 @@ RESEARCH_PROMPT = (
 def research_one(question: str, official_domains: list[str], tracker: RunTracker) -> dict:
     results = web_search(question, tracker, max_results=settings.OPEN_WEB_RESULTS)
     if official_domains:
-        # fix for "everything comes back LIKELY": always look on the official sites too
+        # fix for "everything comes back LIKELY" always look on the official sites too
         results += web_search(
             question, tracker, include_domains=official_domains, max_results=settings.OFFICIAL_RESULTS
         )
@@ -218,6 +222,7 @@ def researcher_node(state: AgentState, config: RunnableConfig) -> dict:
     with ThreadPoolExecutor(max_workers=max(1, len(questions))) as pool:
         findings = list(pool.map(lambda q: research_one(q, official, tracker), questions))
     return {"findings": findings}
+
 
 
 
@@ -332,7 +337,7 @@ def price_one(company: dict, official_domains: list[str], tracker: RunTracker) -
             continue
         if p.price_annual_billing is not None and not 0 <= p.price_annual_billing < 100_000:
             continue
-        ref = p.source_ref or (1 if len(sources) == 1 else None)  # one page -> it came from that page
+        ref = p.source_ref or (1 if len(sources) == 1 else None)  # one page it came from that page 
         domain = ref_domains.get(ref) if ref else None
         if domain is None:
             confidence = "UNCERTAIN"
@@ -381,7 +386,8 @@ def pricing_node(state: AgentState, config: RunnableConfig) -> dict:
 
 
 
-                                                    # verifier
+
+                                            # verifier
 
 
 @traceable(name="verifier_node")
@@ -389,6 +395,8 @@ def verifier_node(state: AgentState, config: RunnableConfig) -> dict:
     tracker = _tracker(config)
     texts = [f["text"] for f in state.get("findings") or []]
     return {"verified": verify_findings(texts, state.get("official_domains") or [], tracker)}
+
+
 
 
                                        ## writer 
@@ -451,7 +459,7 @@ def writer_node(state: AgentState, config: RunnableConfig) -> dict:
     report = fix_invalid_verified_tags(narrative, official)
     report = fix_cross_company_verified(report, state.get("companies") or [])
     if not wants_pricing(state["goal"]):
-        # The LLM sometimes writes a pricing section anyway - remove it in code.
+        # The LLM sometimes writes a pricing section anyway  remove it in code.
         report = re.sub(r"\n#+\s*Pricing[^\n]*\n.*?(?=\n#+\s|\Z)", "", report, flags=re.S | re.I)
     table = comparison_markdown(state.get("cost_comparison") or [])
     if table:
