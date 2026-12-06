@@ -57,7 +57,7 @@ def verify_text(finding_text: str, official_domains: list[str], tracker: RunTrac
     output = call_llm(build_verifier_prompt(cleaned, official_domains), tracker)
     # output-side guardrails
     output = fix_invalid_verified_tags(output, official_domains)   # VERIFIED only for official domains
-    output = fix_unsourced_verified(output, cleaned)                # ...that were actually cited
+    output = fix_unsourced_verified(output, cleaned)                #.that were actually cited
     return fix_overcautious_no_source(output, cleaned)              # single SECONDARY source -> LIKELY, not "no source"
 
 
