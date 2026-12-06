@@ -81,5 +81,12 @@ def test_comparison_markdown_renders_every_row():
     assert md.count("seats |") == 2 and "**A** saves" in md and "Calculated in code" in md
 
 
+def test_comparison_markdown_says_why_a_company_has_no_price():
+    rows = compare_costs({"A": _plans(8), "B": []}, [5])
+    assert "no public paid plan found" in comparison_markdown(rows)
+    rows[0]["companies"]["B"]["note"] = "plans found but failed price checks"
+    assert "plans found but failed price checks" in comparison_markdown(rows)
+
+
 def test_comparison_markdown_empty():
     assert comparison_markdown([]) == ""

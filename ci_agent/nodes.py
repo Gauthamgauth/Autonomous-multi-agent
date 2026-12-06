@@ -382,6 +382,9 @@ def pricing_node(state: AgentState, config: RunnableConfig) -> dict:
             match = next((p for p in by_company.get(company, []) if p.plan_name == entry["plan"]), None)
             entry["confidence"] = match.confidence if match else None
             entry["source_domain"] = match.source_domain if match else None
+            # Say WHY there's no number: nothing found vs. found but rejected by the price checks.
+            if entry["monthly_cost"] is None and any(p["company"] == company and p.get("flagged") for p in plans):
+                entry["note"] = "plans found but failed price checks"
     return {"plans": plans, "cost_comparison": comparison}
 
 

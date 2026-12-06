@@ -170,7 +170,7 @@ def comparison_markdown(rows: list[dict]) -> str:
         for c in companies:
             e = row["companies"][c]
             if e["monthly_cost"] is None:
-                cells.append("no public paid plan found")
+                cells.append(e.get("note") or "no public paid plan found")
             else:
                 cells.append(f"{_money(e['monthly_cost'])}/mo ({e['plan']})")
         if row["cheapest"]:
