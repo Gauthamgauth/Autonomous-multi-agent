@@ -26,6 +26,15 @@ flowchart LR
 
 The pricing branch runs **in parallel** with planning and research. The writer waits for both.
 
+| Agent | What it does |
+|---|---|
+| Resolver | Finds each company's official website (LLM guesses, code confirms) |
+| Planner | Splits the goal into up to 4 searchable sub-questions |
+| Researcher | Searches the open web and the official sites, cites sources by number |
+| Verifier | Tags every claim VERIFIED / LIKELY / UNCERTAIN, checked by code guardrails |
+| Pricing | Reads official pricing pages into a schema (only when the goal asks about price) |
+| Writer | Writes the report; code removes bad tags and appends the cost table |
+
 ### Design decisions
 
 | Problem | Decision |
@@ -41,7 +50,7 @@ The pricing branch runs **in parallel** with planning and research. The writer w
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # includes reranker + tests; requirements.txt is the lean deploy set
 cp .env.example .env              # add OPENAI_API_KEY and TAVILY_API_KEY
 
 streamlit run streamlit_app.py    # demo UI

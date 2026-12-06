@@ -16,7 +16,8 @@ st.set_page_config(page_title="Competitive intelligence agent", page_icon=":mate
 
 def _load_secrets_into_env() -> None:
     """Locally the keys come from .env; on Streamlit Cloud from st.secrets."""
-    for key in ("OPENAI_API_KEY", "TAVILY_API_KEY", "LANGCHAIN_API_KEY", "LANGCHAIN_TRACING_V2", "LANGCHAIN_PROJECT"):
+    for key in ("OPENAI_API_KEY", "TAVILY_API_KEY", "LANGCHAIN_API_KEY", "LANGCHAIN_TRACING_V2",
+                "LANGCHAIN_PROJECT", "USE_RERANKER"):
         if os.getenv(key):
             continue
         try:
@@ -37,7 +38,10 @@ EXAMPLES = {
     "Slack vs Teams": ("Compare Slack and Microsoft Teams pricing for a 10-person startup", "Slack, Microsoft Teams"),
     "Asana vs ClickUp": ("Compare Asana and ClickUp plans and pricing for growing teams", "Asana, ClickUp"),
     "Shopify vs BigCommerce": ("Compare Shopify and BigCommerce pricing for a new online store", "Shopify, BigCommerce"),
+    "Notion vs Confluence (security)": ("Compare Notion and Confluence on security and compliance: SOC 2, HIPAA, GDPR",
+                                        "Notion, Confluence"),
 }
+MAX_RUNS_PER_SESSION = 3
 TAG_COLORS = {"VERIFIED": "green", "LIKELY": "orange", "UNCERTAIN": "red"}
 TAG_RE = re.compile(r"\[(VERIFIED|LIKELY|UNCERTAIN)\b:?\s*([^\]]*)\]")
 
@@ -64,6 +68,8 @@ def use_example() -> None:
 st.session_state.setdefault("goal", EXAMPLES["Notion vs Monday.com"][0])
 st.session_state.setdefault("companies", EXAMPLES["Notion vs Monday.com"][1])
 st.session_state.setdefault("result", None)
+st.session_state.setdefault("runs", 0)
+runs_left = MAX_RUNS_PER_SESSION - st.session_state.runs
 
 # -------------------------------------------------------------- sidebar
 with st.sidebar:
@@ -83,7 +89,7 @@ with st.sidebar:
 
 # ---------------------------------------------------------------- input
 st.title(":material/travel_explore: Competitive intelligence agent")
-st.caption("Five agents research, verify and price-compare companies. Every claim is tagged "
+st.caption("Six agents research, verify and price-compare companies. Every claim is tagged "
            "VERIFIED (official site), LIKELY (third-party) or UNCERTAIN, and cost math is done in code.")
 
 st.pills("Examples", list(EXAMPLES), key="example", on_change=use_example)
@@ -96,7 +102,8 @@ with st.form("research"):
     team_sizes = right.pills("Team sizes to price", [1, 3, 5, 10, 25, 50, 100], selection_mode="multi",
                              default=config.DEFAULT_TEAM_SIZES, format_func=lambda n: f"{n} seats")
     submitted = st.form_submit_button("Run research", type="primary", icon=":material/play_arrow:",
-                                      disabled=bool(missing))
+                                      disabled=bool(missing) or runs_left <= 0)
+st.caption(f"{runs_left} of {MAX_RUNS_PER_SESSION} runs left in this session.")
 
 # ------------------------------------------------------------------ run
 if submitted:
@@ -105,6 +112,7 @@ if submitted:
     if len(goal) < 10:
         st.warning("Please write a goal of at least 10 characters.")
         st.stop()
+    st.session_state.runs += 1
     tracker = RunTracker(budget_usd=budget)
     st.session_state.result = None
     with st.status(":shimmer[Agents at work]", expanded=True) as status:

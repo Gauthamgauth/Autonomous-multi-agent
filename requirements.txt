@@ -13,9 +13,3 @@ uvicorn>=0.30
 streamlit>=1.57
 pandas>=2.2
 altair>=5
-
-# Reranker (optional - set USE_RERANKER=false to skip; ~90 MB model download on first use)
-sentence-transformers>=3
-
-# Tests
-pytest>=8

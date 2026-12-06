@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Reranker (optional - set USE_RERANKER=false to skip; installs PyTorch, ~90 MB model on first use)
+sentence-transformers>=3
+
+# Tests
+pytest>=8
