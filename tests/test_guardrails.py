@@ -133,7 +133,7 @@ def test_cross_company_only_touches_the_wrong_sentence_and_keeps_layout():
     assert "Graph API [LIKELY: slack.com, Slack's site, not Microsoft Teams's]" in out
 
 
-# --- VERIFIED must name a domain that was actually cited (eval V005: LLM invented monday.com) ---
+# VERIFIED must name a domain that was actually cited (eval V005: LLM invented monday.com)
 
 @pytest.mark.parametrize(
     "finding,output,stays_verified",
@@ -152,7 +152,7 @@ def test_unsourced_verified(finding, output, stays_verified):
         assert "[UNCERTAIN: monday.com was not a source for this claim]" in out
 
 
-# --- single SECONDARY source but LLM said "no source cited" (eval V039, V067) ---
+# single SECONDARY source but LLM said "no source cited" (eval V039, V067)
 
 @pytest.mark.parametrize(
     "finding,expected_tag",

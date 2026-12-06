@@ -29,7 +29,7 @@ def test_planner_drops_pricing_questions_when_goal_has_no_pricing(monkeypatch, c
         "Key features of Zoom and Meet?\nWhat are the pricing structures of Zoom and Meet?\nSecurity of Zoom and Meet?"))
     out = nodes.planner_node({"goal": "Compare Zoom and Google Meet for remote meetings", "companies": []}, cfg)
     assert out["sub_questions"] == ["Key features of Zoom and Meet?", "Security of Zoom and Meet?"]
-    # ...but kept when the goal does ask about money
+    #but kept when the goal does ask about money
     out = nodes.planner_node({"goal": "Compare Zoom and Google Meet pricing", "companies": []}, cfg)
     assert len(out["sub_questions"]) == 3
 
@@ -63,7 +63,7 @@ def test_resolver_confirms_llm_guess_and_keeps_user_names(monkeypatch, cfg):
 
 def test_resolver_rejects_hallucinated_guess_and_falls_back(monkeypatch, cfg):
     monkeypatch.setattr(nodes, "call_structured", lambda p, s, t: CompanyList(companies=[
-        CompanyGuess(name="Slack", likely_domain="slackhq-app.io"),   # made up: site search finds nothing
+        CompanyGuess(name="Slack", likely_domain="slackhq-app.io"),   # made up site search finds nothing
     ]))
     monkeypatch.setattr(nodes, "web_search", _site_search({
         None: [{"url": "https://www.g2.com/slack"}, {"url": "https://slack.com/"}],

@@ -8,5 +8,5 @@ os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ.setdefault("USE_RERANKER", "false")
 
-# Make `import ci_agent` work when running `pytest` from the project root.
+#  `import ci_agent` work when running `pytest` from the project root.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

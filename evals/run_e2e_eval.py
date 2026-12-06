@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from ci_agent.domains import brand_name  # no quality : E402
+from ci_agent.domains import brand_name  # no quality assurance E402
 from ci_agent.graph import run_pipeline  
 from ci_agent.guardrails import invalid_verified_domains 
 from ci_agent.tracking import BudgetExceededError  
