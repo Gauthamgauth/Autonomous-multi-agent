@@ -21,7 +21,7 @@ MULTI_PART_SUFFIXES = {
     "co.nz", "co.za", "co.kr", "co.id",
 }
 
-                    ## many companies more than 1 domain
+                    ## many companies use more than 1 domain (notion.so , notion.com)
 SIBLING_TLDS = {"com", "so", "io", "co", "ai", "app", "net", "org", "dev", "tech", "us"}
 
 # Never an "official site" for someone else's company.
