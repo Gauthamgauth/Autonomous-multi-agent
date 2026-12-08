@@ -1,5 +1,7 @@
 # Autonomous Competitive Intelligence Agent
 
+**[▶ Live demo](https://competitive-intel-agents.streamlit.app/)**
+
 Give it a goal like *"Compare Slack and Microsoft Teams pricing for a 10-person startup"*, and a team of agents will:
 
 1. find each company's **official website**,
